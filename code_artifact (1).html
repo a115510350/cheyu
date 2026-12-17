@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>台灣高鐵｜由來、車站與轉乘資訊</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Sans TC & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            thsr: {
+              orange: '#F37021',
+              darkOrange: '#EA5504',
+              lightOrange: '#FFF3EB',
+              charcoal: '#2D3136',
+              slate: '#4B5563'
+            }
+          },
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans TC"', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* 搜尋高亮樣式 */
+    mark.search-highlight {
+      background-color: #FDE047;
+      color: #1F2937;
+      padding: 0 3px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+    /* 下拉選單平滑顯示 */
+    .dropdown-group:hover .dropdown-menu,
+    .dropdown-group:focus-within .dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .dropdown-menu {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(8px);
+      transition: all 0.2s ease-out;
+    }
+    /* 輪播淡入效果 */
+    .slide-item {
+      transition: opacity 0.6s ease-in-out, transform 0.6s ease-in-out;
+    }
+  </style>
+</head>
+<body class="bg-gray-50 text-thsr-charcoal antialiased flex flex-col min-h-screen">
+
+  <!-- 1. 頁首導覽列 -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20 gap-4">
+        
+        <!-- 品牌 Logo 與標題 -->
+        <a href="#top" class="flex items-center gap-3 shrink-0 group focus:outline-none focus:ring-2 focus:ring-thsr-orange rounded-lg p-1" aria-label="台灣高鐵首頁">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-thsr-orange to-thsr-darkOrange flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+            <!-- 簡潔高鐵車頭 SVG 圖示 -->
+            <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" fill="currentColor" fill-opacity="0.2" class="hidden"/>
+              <path d="M3 16h12c3.5 0 6-2 6-5 0-1.5-1.5-4-6-6H5a2 2 0 0 0-2 2v9Z"/>
+              <path d="M3 11h17.5"/>
+              <path d="M7 19l2-3"/>
+              <path d="M13 19l2-3"/>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="text-lg md:text-xl font-black tracking-tight text-thsr-charcoal leading-none">台灣高鐵</span>
+            <span class="text-[10px] font-semibold tracking-widest text-thsr-orange uppercase mt-0.5">Taiwan High Speed Rail</span>
+          </div>
+        </a>
+
+        <!-- 桌面版主導覽 -->
+        <nav class="hidden md:flex items-center gap-1 lg:gap-2" aria-label="主要導覽">
+          <!-- 首頁下拉子選單 -->
+          <div class="relative dropdown-group">
+            <a href="#top" onclick="switchView('home', 'top'); return false;" class="inline-flex items-center gap-1 px-4 py-2 text-sm font-semibold text-thsr-charcoal hover:text-thsr-orange rounded-lg hover:bg-thsr-lightOrange transition-colors">
+              首頁
+              <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </a>
+            <ul class="dropdown-menu absolute left-0 mt-1 w-44 bg-white rounded-xl shadow-xl border border-gray-100 py-2 z-50">
+              <li>
+                <a href="#origin" onclick="switchView('home', 'origin'); return false;" class="block px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-thsr-lightOrange hover:text-thsr-darkOrange transition-colors">
+                  台灣高鐵由來
+                </a>
+              </li>
+              <li>
+                <a href="#stations" onclick="switchView('home', 'stations'); return false;" class="block px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-thsr-lightOrange hover:text-thsr-darkOrange transition-colors">
+                  台灣高鐵車站
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <a href="#shop" onclick="switchView('shop'); return false;" id="nav-shop" class="inline-flex items-center gap-1 px-4 py-2 text-sm font-semibold text-gray-600 hover:text-thsr-orange rounded-lg hover:bg-thsr-lightOrange transition-colors">
+            商品
+          </a>
+          <a href="#contact" onclick="switchView('contact'); return false;" id="nav-contact" class="inline-flex items-center gap-1 px-4 py-2 text-sm font-semibold text-gray-600 hover:text-thsr-orange rounded-lg hover:bg-thsr-lightOrange transition-colors">
+            聯絡
+          </a>
+        </nav>
+
+        <!-- 搜尋框與手機版選單按鈕 -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <form id="search-form" role="search" aria-label="站內搜尋" class="relative flex items-center">
+            <label for="site-search" class="sr-only">搜尋頁面關鍵字</label>
+            <input
+              id="site-search"
+              type="search"
+              placeholder="搜尋關鍵字（如：左營、2007）"
+              class="w-36 sm:w-52 lg:w-64 pl-9 pr-8 py-2 text-sm bg-gray-100 border border-transparent rounded-full focus:bg-white focus:border-thsr-orange focus:ring-2 focus:ring-thsr-orange/20 focus:outline-none transition-all"
+            />
+            <svg class="w-4 h-4 text-gray-400 absolute left-3 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+            </svg>
+            <button type="button" id="clear-search" class="hidden absolute right-2.5 text-gray-400 hover:text-thsr-darkOrange p-0.5 rounded-full" aria-label="清除搜尋">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+          </form>
+
+          <!-- 搜尋結果筆數提示 -->
+          <span id="search-count" class="hidden lg:inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-thsr-lightOrange text-thsr-darkOrange whitespace-nowrap"></span>
+
+          <!-- 手機版漢堡選單按鈕 -->
+          <button id="mobile-menu-btn" type="button" class="md:hidden p-2 rounded-lg text-gray-600 hover:bg-gray-100 hover:text-thsr-orange focus:outline-none focus:ring-2 focus:ring-thsr-orange" aria-expanded="false" aria-label="切換手機導覽選單">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path id="menu-icon-open" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+              <path id="menu-icon-close" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- 手機版摺疊選單 -->
+      <div id="mobile-menu" class="hidden md:hidden pb-4 pt-2 border-t border-gray-100 space-y-1">
+        <a href="#top" onclick="switchView('home', 'top'); return false;" class="block px-3 py-2 rounded-lg text-base font-semibold text-thsr-charcoal hover:bg-thsr-lightOrange hover:text-thsr-darkOrange">首頁</a>
+        <a href="#origin" onclick="switchView('home', 'origin'); return false;" class="block pl-6 pr-3 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-thsr-lightOrange hover:text-thsr-darkOrange">↳ 台灣高鐵由來</a>
+        <a href="#stations" onclick="switchView('home', 'stations'); return false;" class="block pl-6 pr-3 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-thsr-lightOrange hover:text-thsr-darkOrange">↳ 台灣高鐵車站</a>
+        <a href="#shop" onclick="switchView('shop'); return false;" class="block px-3 py-2 rounded-lg text-base font-semibold text-gray-600 hover:bg-thsr-lightOrange hover:text-thsr-darkOrange">
+          商品
+        </a>
+        <a href="#contact" onclick="switchView('contact'); return false;" class="block px-3 py-2 rounded-lg text-base font-semibold text-gray-600 hover:bg-thsr-lightOrange hover:text-thsr-darkOrange">
+          聯絡
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主要內容區 -->
+  <main id="top" class="flex-grow">
+    <!-- 首頁視圖 (Home View) -->
+    <div id="home-view">
+      <!-- 2. 焦點圖片輪播區塊 -->
+      <section class="relative w-full overflow-hidden bg-thsr-charcoal" aria-label="高鐵焦點圖片">
+        <div class="relative h-[320px] sm:h-[400px] lg:h-[460px] w-full" id="carousel-track">
+            <path d="M-100 398 L1600 342" stroke="#FFFFFF" stroke-width="2" opacity="0.4"/>
+            <path d="M120 120 L1300 120" stroke="url(#speedLine)" stroke-width="3"/>
+            <path d="M260 190 L1440 190" stroke="url(#speedLine)" stroke-width="2" opacity="0.6"/>
+            <!-- 簡約流線型車身輪廓 -->
+            <path d="M400 310 L1080 280 C1180 276 1260 310 1280 325 C1240 340 1120 345 1020 348 L400 368 Z" fill="#FFFFFF" opacity="0.9"/>
+            <path d="M400 342 L1235 316" stroke="#F37021" stroke-width="10"/>
+            <path d="M400 356 L1200 330" stroke="#EA5504" stroke-width="4"/>
+            <path d="M1110 287 C1155 292 1190 303 1210 312 L1130 314 Z" fill="#2D3136"/>
+          </svg>
+          <div class="relative z-10 max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 w-full">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-thsr-orange/20 border border-thsr-orange/50 text-orange-200 text-xs font-semibold tracking-wider mb-4">
+              <span class="w-2 h-2 rounded-full bg-thsr-orange animate-pulse"></span>
+              一日生活圈
+            </span>
+            <h1 class="text-3xl sm:text-5xl font-black text-white tracking-tight leading-tight max-w-2xl">
+              串聯台灣西部南北<br/><span class="text-thsr-orange">高速與永續</span>的移動美學
+            </h1>
+            <p class="mt-4 text-sm sm:text-lg text-gray-200 max-w-xl leading-relaxed">
+              自 2007 年正式通車以來，台灣高鐵連結南港至左營共 12 座車站，大幅縮短城鄉距離，打造便捷的現代化軌道運輸網。
+            </p>
+            <div class="mt-6 flex flex-wrap gap-3">
+              <a href="#origin" class="px-5 py-2.5 rounded-xl bg-thsr-orange hover:bg-thsr-darkOrange text-white font-semibold text-sm shadow-lg transition-all">探索高鐵由來</a>
+              <a href="#stations" class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/25 font-semibold text-sm backdrop-blur-sm transition-all">了解車站與轉乘</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 輪播 2: 車站月台 -->
+        <div class="slide-item absolute inset-0 opacity-0 pointer-events-none z-0 flex items-center" role="group" aria-roledescription="slide" aria-label="第 2 張，共 3 張">
+          <div class="absolute inset-0 bg-gradient-to-br from-[#0F172A] via-[#1E293B] to-[#C2410C]/80"></div>
+          <svg class="absolute inset-0 w-full h-full object-cover opacity-25 pointer-events-none" viewBox="0 0 1440 460" preserveAspectRatio="xMidYMid slice" role="img" aria-label="台灣高鐵車站月台與列車停靠">
+            <rect x="0" y="340" width="1440" height="120" fill="#0F172A"/>
+            <line x1="0" y1="340" x2="1440" y2="340" stroke="#F37021" stroke-width="5"/>
+            <!-- 現代化車站拱頂結構 -->
+            <path d="M100 340 Q720 40 1340 340" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+            <path d="M260 340 Q720 110 1180 340" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.6"/>
+            <line x1="360" y1="220" x2="360" y2="340" stroke="#FFFFFF" stroke-width="2" opacity="0.5"/>
+            <line x1="720" y1="140" x2="720" y2="340" stroke="#FFFFFF" stroke-width="2" opacity="0.5"/>
+            <line x1="1080" y1="220" x2="1080" y2="340" stroke="#FFFFFF" stroke-width="2" opacity="0.5"/>
+          </svg>
+          <div class="relative z-10 max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 w-full">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/25 text-white text-xs font-semibold tracking-wider mb-4">
+              全線 12 座車站
+            </span>
+            <h2 class="text-3xl sm:text-5xl font-black text-white tracking-tight leading-tight max-w-2xl">
+              多鐵共構無縫轉乘<br/><span class="text-orange-400">安全升級</span>透明式月台門
+            </h2>
+            <p class="mt-4 text-sm sm:text-lg text-gray-200 max-w-xl leading-relaxed">
+              結合台鐵、高雄捷運、桃園機場捷運與台中捷運綠線，2026 年起於台北、新竹及板橋站增設透明式月台門，全面提升候車安全。
+            </p>
+          </div>
+        </div>
+
+        <!-- 輪播 3: 車廂與旅程 -->
+        <div class="slide-item absolute inset-0 opacity-0 pointer-events-none z-0 flex items-center" role="group" aria-roledescription="slide" aria-label="第 3 張，共 3 張">
+          <div class="absolute inset-0 bg-gradient-to-tr from-[#2D3136] via-[#3F3F46] to-[#F37021]/90"></div>
+          <svg class="absolute inset-0 w-full h-full object-cover opacity-25 pointer-events-none" viewBox="0 0 1440 460" preserveAspectRatio="xMidYMid slice" role="img" aria-label="台灣高鐵車廂內部空間">
+            <!-- 幾何窗景意象 -->
+            <rect x="820" y="90" width="220" height="160" rx="28" fill="#FFFFFF" fill-opacity="0.15" stroke="#FFFFFF" stroke-width="2"/>
+            <rect x="1080" y="90" width="220" height="160" rx="28" fill="#FFFFFF" fill-opacity="0.15" stroke="#FFFFFF" stroke-width="2"/>
+            <circle cx="930" cy="170" r="46" fill="#F37021" opacity="0.6"/>
+            <path d="M820 220 Q930 180 1040 220" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+          </svg>
+          <div class="relative z-10 max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 w-full">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-thsr-orange/25 border border-orange-300/40 text-orange-100 text-xs font-semibold tracking-wider mb-4">
+              舒適乘車體驗
+            </span>
+            <h2 class="text-3xl sm:text-5xl font-black text-white tracking-tight leading-tight max-w-2xl">
+              從南港直達左營<br/><span class="text-orange-300">精準準點</span>的台灣新幹線
+            </h2>
+            <p class="mt-4 text-sm sm:text-lg text-gray-200 max-w-xl leading-relaxed">
+              採用日本新幹線核心技術，歷經工程與地震補強挑戰，成就台灣最具指標性的公共運輸里程碑。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 輪播左右切換按鈕 -->
+      <button id="prev-slide" type="button" aria-label="上一張圖片" class="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black/30 hover:bg-thsr-orange text-white flex items-center justify-center backdrop-blur-sm transition-colors focus:outline-none focus:ring-2 focus:ring-white">
+        <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+      </button>
+      <button id="next-slide" type="button" aria-label="下一張圖片" class="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black/30 hover:bg-thsr-orange text-white flex items-center justify-center backdrop-blur-sm transition-colors focus:outline-none focus:ring-2 focus:ring-white">
+        <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+      </button>
+
+      <!-- 指示點 -->
+      <div class="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2.5" role="tablist" aria-label="輪播指示點">
+        <button type="button" class="carousel-dot w-8 h-2 rounded-full bg-thsr-orange transition-all" data-index="0" aria-label="切換至第 1 張" aria-current="true"></button>
+        <button type="button" class="carousel-dot w-2.5 h-2 rounded-full bg-white/50 hover:bg-white transition-all" data-index="1" aria-label="切換至第 2 張" aria-current="false"></button>
+        <button type="button" class="carousel-dot w-2.5 h-2 rounded-full bg-white/50 hover:bg-white transition-all" data-index="2" aria-label="切換至第 3 張" aria-current="false"></button>
+      </div>
+    </section>
+
+    <!-- 3. 台灣高鐵由來區塊 -->
+    <section id="origin" class="py-16 sm:py-20 bg-white searchable-section">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- 區塊標題 -->
+        <div class="max-w-3xl mb-12">
+          <span class="text-sm font-bold text-thsr-orange tracking-wider uppercase">History & Origin</span>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-black text-thsr-charcoal">台灣高鐵由來</h2>
+          <div class="w-16 h-1.5 bg-thsr-orange rounded-full mt-4 mb-6"></div>
+          <p class="text-base sm:text-lg text-thsr-slate leading-relaxed">
+            台灣高鐵的由來可追溯至 1974 年，當時台鐵局因應未來運輸需求首度提出「發展超級鐵路」的南北高速鐵路構想。隨著 1990 年代中山高速公路嚴重塞車，行政院正式重啟計畫並交由民間以 BOT（興建、營運、移轉）模式推動。
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          
+          <!-- 左側：直式時間軸 -->
+          <div class="lg:col-span-7">
+            <div class="relative border-l-2 border-thsr-orange/30 ml-3 sm:ml-4 space-y-8 pb-2">
+              
+              <!-- 1974 -->
+              <div class="relative pl-8 sm:pl-10">
+                <span class="absolute -left-[11px] top-1 w-5 h-5 rounded-full bg-white border-4 border-thsr-orange shadow-sm"></span>
+                <div class="bg-gray-50 rounded-2xl p-5 border border-gray-100 hover:border-thsr-orange/40 hover:shadow-md transition-all">
+                  <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                    <span class="px-2.5 py-0.5 rounded-md bg-thsr-orange text-white text-xs font-bold">1974 年</span>
+                    <h3 class="text-lg font-bold text-thsr-charcoal">構想萌芽</h3>
+                  </div>
+                  <p class="text-sm sm:text-base text-thsr-slate leading-relaxed">
+                    台鐵局進行「發展超級鐵路」可行性研究，規劃南北高速鐵路，但因當時中山高速公路剛完工、運量尚未飽和而未受重視。
+                  </p>
+                </div>
+              </div>
+
+              <!-- 1987-1990 -->
+              <div class="relative pl-8 sm:pl-10">
+                <span class="absolute -left-[11px] top-1 w-5 h-5 rounded-full bg-white border-4 border-thsr-orange shadow-sm"></span>
+                <div class="bg-gray-50 rounded-2xl p-5 border border-gray-100 hover:border-thsr-orange/40 hover:shadow-md transition-all">
+                  <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                    <span class="px-2.5 py-0.5 rounded-md bg-thsr-orange text-white text-xs font-bold">1987 年－1990 年</span>
+                    <h3 class="text-lg font-bold text-thsr-charcoal">重啟計畫</h3>
+                  </div>
+                  <p class="text-sm sm:text-base text-thsr-slate leading-relaxed">
+                    交通部運輸研究所辦理可行性研究，並於 1990 年成立「高速鐵路工程籌備處」正式推動。
+                  </p>
+                </div>
+              </div>
+
+              <!-- 1993 -->
+              <div class="relative pl-8 sm:pl-10">
+                <span class="absolute -left-[11px] top-1 w-5 h-5 rounded-full bg-white border-4 border-thsr-orange shadow-sm"></span>
+                <div class="bg-gray-50 rounded-2xl p-5 border border-gray-100 hover:border-thsr-orange/40 hover:shadow-md transition-all">
+                  <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                    <span class="px-2.5 py-0.5 rounded-md bg-thsr-orange text-white text-xs font-bold">1993 年</span>
+                    <h3 class="text-lg font-bold text-thsr-charcoal">預算刪減與 BOT 轉折</h3>
+                  </div>
+                  <p class="text-sm sm:text-base text-thsr-slate leading-relaxed">
+                    立法院全數刪除政府興建預算，決議改採民間興建（BOT 模式）。
+                  </p>
+                </div>
+              </div>
+
+              <!-- 1998 -->
+              <div class="relative pl-8 sm:pl-10">
+                <span class="absolute -left-[11px] top-1 w-5 h-5 rounded-full bg-white border-4 border-thsr-orange shadow-sm"></span>
+                <div class="bg-gray-50 rounded-2xl p-5 border border-gray-100 hover:border-thsr-orange/40 hover:shadow-md transition-all">
+                  <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                    <span class="px-2.5 py-0.5 rounded-md bg-thsr-orange text-white text-xs font-bold">1998 年</span>
+                    <h3 class="text-lg font-bold text-thsr-charcoal">公司成立</h3>
+                  </div>
+                  <p class="text-sm sm:text-base text-thsr-slate leading-relaxed">
+                    由大陸工程、長榮集團、富邦集團、東元集團及太電集團組成的「台灣高速鐵路企業聯盟」得標，並於 1998 年正式成立台灣高速鐵路股份有限公司。
+                  </p>
+                </div>
+              </div>
+
+              <!-- 2007 -->
+              <div class="relative pl-8 sm:pl-10">
+                <span class="absolute -left-[11px] top-1 w-5 h-5 rounded-full bg-thsr-orange border-4 border-orange-200 shadow-sm"></span>
+                <div class="bg-thsr-lightOrange rounded-2xl p-5 border border-thsr-orange/30 shadow-sm">
+                  <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                    <span class="px-2.5 py-0.5 rounded-md bg-thsr-darkOrange text-white text-xs font-bold">2007 年</span>
+                    <h3 class="text-lg font-bold text-thsr-charcoal">正式通車</h3>
+                  </div>
+                  <p class="text-sm sm:text-base text-gray-700 leading-relaxed">
+                    歷經興建與 921 大地震後補強、系統調整等挑戰，於 2007 年 1 月 5 日全線正式通車營運，採用日本新幹線技術，實現台灣西部「一日生活圈」。
+                  </p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- 右側：資訊卡片表格與插圖 -->
+          <div class="lg:col-span-5 space-y-6 lg:sticky lg:top-28">
+            <!-- 路線示意 SVG 視覺卡 -->
+            <div class="rounded-2xl overflow-hidden bg-gradient-to-br from-thsr-charcoal to-gray-800 p-6 text-white shadow-lg">
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-xs font-semibold tracking-wider text-orange-300 uppercase">Route Map Overview</span>
+                <span class="px-2 py-0.5 rounded bg-white/10 text-xs font-medium">共 12 站</span>
+              </div>
+              <svg class="w-full h-32" viewBox="0 0 360 120" role="img" aria-label="台灣高鐵營運與路線示意畫面">
+                <path d="M24 60 L336 60" stroke="#F37021" stroke-width="5" stroke-linecap="round"/>
+                <!-- 12 個站點圓點 -->
+                <circle cx="24" cy="60" r="7" fill="#FFFFFF" stroke="#F37021" stroke-width="3"/>
+                <circle cx="52" cy="60" r="4" fill="#FFFFFF"/>
+                <circle cx="80" cy="60" r="4" fill="#FFFFFF"/>
+                <circle cx="108" cy="60" r="4" fill="#FFFFFF"/>
+                <circle cx="136" cy="60" r="4" fill="#FFFFFF"/>
+                <circle cx="164" cy="60" r="4" fill="#FFFFFF"/>
+                <circle cx="192" cy="60" r="5" fill="#FDE047"/>
+                <circle cx="220" cy="60" r="4" fill="#FFFFFF"/>
+                <circle cx="248" cy="60" r="4" fill="#FFFFFF"/>
+                <circle cx="276" cy="60" r="4" fill="#FFFFFF"/>
+                <circle cx="304" cy="60" r="4" fill="#FFFFFF"/>
+                <circle cx="336" cy="60" r="7" fill="#FFFFFF" stroke="#EA5504" stroke-width="3"/>
+                <text x="24" y="34" fill="#FFFFFF" font-size="13" font-weight="bold" text-anchor="middle">南港</text>
+                <text x="192" y="34" fill="#FDE047" font-size="12" font-weight="bold" text-anchor="middle">台中</text>
+                <text x="336" y="34" fill="#FFFFFF" font-size="13" font-weight="bold" text-anchor="middle">左營</text>
+                <text x="180" y="96" fill="#CBD5E1" font-size="11" text-anchor="middle">台北 · 板橋 · 桃園 · 新竹 · 苗栗 · 彰化 · 雲林 · 嘉義 · 台南</text>
+              </svg>
+            </div>
+
+            <!-- 整理後的高鐵基本資訊表格卡片 -->
+            <div class="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
+              <div class="px-6 py-4 bg-gray-50 border-b border-gray-200">
+                <h3 class="text-base font-bold text-thsr-charcoal">營運基本資訊</h3>
+              </div>
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-gray-100 text-xs uppercase tracking-wider text-gray-500 bg-gray-50/50">
+                    <th scope="col" class="px-6 py-3 font-semibold w-1/3">項目</th>
+                    <th scope="col" class="px-6 py-3 font-semibold">說明</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-100 text-sm">
+                  <tr class="hover:bg-thsr-lightOrange/40 transition-colors">
+                    <td class="px-6 py-4 font-bold text-thsr-charcoal">站點</td>
+                    <td class="px-6 py-4 text-gray-700">南港至左營 共 12 站</td>
+                  </tr>
+                  <tr class="hover:bg-thsr-lightOrange/40 transition-colors">
+                    <td class="px-6 py-4 font-bold text-thsr-charcoal">搭乘方式</td>
+                    <td class="px-6 py-4 text-gray-700">各站皆有轉乘的大眾運輸工具</td>
+                  </tr>
+                </tbody>
+              </table>
+              <div class="px-6 py-4 bg-gray-50 border-t border-gray-100">
+                <a href="https://www.thsrc.com.tw/ArticleContent/f2519629-5973-4d08-913b-479cce78a356" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-between w-full px-4 py-3 rounded-xl bg-white border border-gray-200 hover:border-thsr-orange hover:text-thsr-darkOrange font-semibold text-sm text-thsr-charcoal shadow-sm transition-all group">
+                  <span>台灣高鐵左營站（車站資訊）</span>
+                  <svg class="w-4 h-4 text-gray-400 group-hover:text-thsr-orange group-hover:translate-x-1 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 車站區塊 -->
+    <section id="stations" class="py-16 sm:py-20 bg-gray-50 border-t border-gray-200 searchable-section">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-12">
+          <span class="text-sm font-bold text-thsr-orange tracking-wider uppercase">Stations & Transit</span>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-black text-thsr-charcoal">車站</h2>
+          <div class="w-16 h-1.5 bg-thsr-orange rounded-full mt-4"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          
+          <!-- 左側：兩段清晰內文 -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="bg-white rounded-2xl p-6 sm:p-8 border border-gray-200 shadow-sm">
+              <h3 class="text-lg font-bold text-thsr-charcoal mb-3 flex items-center gap-2">
+                <span class="w-2 h-6 bg-thsr-orange rounded-full"></span>
+                選址理念與周邊發展
+              </h3>
+              <p class="text-base text-thsr-slate leading-relaxed">
+                台灣高鐵系統車站佈局的一個顯著特徵是，許多車站都位於城市地區的邊緣，而不是城市中心內，做出這項決定的初衷是希望這些車站能成為新市鎮，從而提高周邊地區的房產價值。儘管 2010 年發布的一項研究表明事實並非如此，但後來的分析表明，某些車站周圍的房價確實上漲。
+              </p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 sm:p-8 border border-gray-200 shadow-sm">
+              <h3 class="text-lg font-bold text-thsr-charcoal mb-3 flex items-center gap-2">
+                <span class="w-2 h-6 bg-thsr-orange rounded-full"></span>
+                聯外軌道轉乘與安全升級
+              </h3>
+              <p class="text-base text-thsr-slate leading-relaxed">
+                自高鐵開通以來，各城市逐漸擴大公共運輸系統以連接這些車站，其中連接高鐵左營站的高雄捷運紅線於 2008 年 3 月 9 日通車，連接高鐵台南站的台灣鐵路沙崙線於 2011 年 1 月 2 日通車，連接高鐵新竹站的台灣鐵路六家線於 2011 年 11 月 11 日通車，連接高鐵桃園站的桃園機場捷運於 2017 年 3 月 2 日通車，以及連接高鐵台中站的台中捷運綠線於 2021 年 4 月 25 日通車。2026 年起，台北站、新竹站及板橋站增設透明式月台門，預計 2028 年第一季度後，全線安裝、改裝完畢。
+              </p>
+            </div>
+
+            <!-- 台灣高鐵介紹片 卡片式連結按鈕 -->
+            <a href="https://www.youtube.com/results?search_query=%E5%8F%B0%E7%81%A3%E9%AB%98%E9%90%B5+%E4%BB%8B%E7%B4%B9" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 p-5 rounded-2xl bg-gradient-to-r from-thsr-charcoal to-gray-800 text-white shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all group">
+              <div class="w-14 h-14 shrink-0 rounded-xl bg-thsr-orange flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+                <svg class="w-7 h-7 text-white ml-0.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M8 5v14l11-7z"/>
+                </svg>
+              </div>
+              <div class="flex-grow">
+                <div class="text-xs font-semibold text-orange-300 uppercase tracking-wider">Featured Video</div>
+                <div class="text-lg font-bold">台灣高鐵介紹片</div>
+                <div class="text-xs text-gray-300 mt-0.5">點擊前往外部影音平台觀看台灣高鐵相關介紹影片</div>
+              </div>
+              <svg class="w-5 h-5 text-gray-400 group-hover:text-white group-hover:translate-x-1 transition-all shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+              </svg>
+            </a>
+          </div>
+
+          <!-- 右側：聯外轉乘通車時間卡片 -->
+          <div class="lg:col-span-5">
+            <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-6">
+              <h3 class="text-base font-bold text-thsr-charcoal mb-4 flex items-center justify-between">
+                <span>各站聯外軌道通車里程碑</span>
+                <span class="text-xs font-medium text-thsr-orange bg-thsr-lightOrange px-2.5 py-1 rounded-full">2008 – 2028</span>
+              </h3>
+              <ul class="space-y-3">
+                <li class="flex items-start gap-3 p-3 rounded-xl bg-gray-50 border border-gray-100">
+                  <span class="px-2 py-1 rounded bg-red-100 text-red-700 text-xs font-bold shrink-0">2008.03.09</span>
+                  <div>
+                    <div class="text-sm font-bold text-thsr-charcoal">高雄捷運紅線</div>
+                    <div class="text-xs text-gray-500">連接高鐵左營站</div>
+                  </div>
+                </li>
+                <li class="flex items-start gap-3 p-3 rounded-xl bg-gray-50 border border-gray-100">
+                  <span class="px-2 py-1 rounded bg-blue-100 text-blue-700 text-xs font-bold shrink-0">2011.01.02</span>
+                  <div>
+                    <div class="text-sm font-bold text-thsr-charcoal">台鐵沙崙線</div>
+                    <div class="text-xs text-gray-500">連接高鐵台南站</div>
+                  </div>
+                </li>
+                <li class="flex items-start gap-3 p-3 rounded-xl bg-gray-50 border border-gray-100">
+                  <span class="px-2 py-1 rounded bg-blue-100 text-blue-700 text-xs font-bold shrink-0">2011.11.11</span>
+                  <div>
+                    <div class="text-sm font-bold text-thsr-charcoal">台鐵六家線</div>
+                    <div class="text-xs text-gray-500">連接高鐵新竹站</div>
+                  </div>
+                </li>
+                <li class="flex items-start gap-3 p-3 rounded-xl bg-gray-50 border border-gray-100">
+                  <span class="px-2 py-1 rounded bg-purple-100 text-purple-700 text-xs font-bold shrink-0">2017.03.02</span>
+                  <div>
+                    <div class="text-sm font-bold text-thsr-charcoal">桃園機場捷運</div>
+                    <div class="text-xs text-gray-500">連接高鐵桃園站</div>
+                  </div>
+                </li>
+                <li class="flex items-start gap-3 p-3 rounded-xl bg-gray-50 border border-gray-100">
+                  <span class="px-2 py-1 rounded bg-emerald-100 text-emerald-700 text-xs font-bold shrink-0">2021.04.25</span>
+                  <div>
+                    <div class="text-sm font-bold text-thsr-charcoal">台中捷運綠線</div>
+                    <div class="text-xs text-gray-500">連接高鐵台中站</div>
+                  </div>
+                </li>
+                <li class="flex items-start gap-3 p-3 rounded-xl bg-thsr-lightOrange border border-thsr-orange/30">
+                  <span class="px-2 py-1 rounded bg-thsr-orange text-white text-xs font-bold shrink-0">2026 – 2028</span>
+                  <div>
+                    <div class="text-sm font-bold text-thsr-charcoal">透明式月台門增設工程</div>
+                    <div class="text-xs text-gray-600">台北、新竹、板橋站先行，預計 2028 Q1 後全線完工</div>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+    </div>
+
+    <!-- 商品／購票區視圖 (SPA #shop-view) -->
+    <div id="shop-view" class="hidden">
+      <section class="relative w-full overflow-hidden bg-thsr-charcoal py-14 sm:py-20">
+        <div class="absolute inset-0 bg-gradient-to-r from-[#1E2329] via-[#2D3136] to-[#EA5504]/85"></div>
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-white">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-thsr-orange/20 border border-thsr-orange/50 text-orange-200 text-xs font-semibold tracking-wider mb-4">
+            THSR Ticketing & Shop
+          </span>
+          <h1 class="text-3xl sm:text-5xl font-black tracking-tight">商品與購票區</h1>
+          <p class="mt-4 text-sm sm:text-lg text-gray-200 max-w-2xl leading-relaxed">
+            體驗台灣高鐵的速度與品質，串聯南港至左營共 12 站點。選擇適合您的車廂座位並即時試算票價。
+          </p>
+        </div>
+      </section>
+
+      <section class="py-12 sm:py-16 bg-white border-b border-gray-200 searchable-section">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="p-6 rounded-2xl bg-gray-50 border border-gray-100">
+              <h2 class="text-lg font-bold text-thsr-charcoal">速度</h2>
+              <p class="mt-2 text-sm text-thsr-slate">最高時速 300 公里，大幅縮短台灣西部南北往返時間。</p>
+            </div>
+            <div class="p-6 rounded-2xl bg-gray-50 border border-gray-100">
+              <h2 class="text-lg font-bold text-thsr-charcoal">品質</h2>
+              <p class="mt-2 text-sm text-thsr-slate">採用日本新幹線系統，高準點率與穩定舒適的乘車體驗。</p>
+            </div>
+            <div class="p-6 rounded-2xl bg-gray-50 border border-gray-100">
+              <h2 class="text-lg font-bold text-thsr-charcoal">12 站點</h2>
+              <p class="mt-2 text-sm text-thsr-slate">南港、台北、板橋、桃園、新竹、苗栗、台中、彰化、雲林、嘉義、台南、左營。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-12 sm:py-16 bg-gray-50 searchable-section">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 class="text-2xl sm:text-3xl font-black text-thsr-charcoal mb-8">熱門車票方案</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm flex flex-col justify-between">
+              <div>
+                <span class="px-2.5 py-1 rounded-full bg-thsr-lightOrange text-thsr-darkOrange text-xs font-bold">標準車廂</span>
+                <h3 class="mt-3 text-xl font-bold text-thsr-charcoal">對號座</h3>
+                <p class="mt-2 text-3xl font-black text-thsr-orange">NT$ 1,530</p>
+                <p class="mt-2 text-sm text-gray-500">指定專屬座位，適合商務與長途旅遊。</p>
+              </div>
+              <button type="button" onclick="openBookingModal('對號座', 1530)" class="mt-6 w-full py-2.5 rounded-xl bg-thsr-orange hover:bg-thsr-darkOrange text-white font-semibold text-sm transition-colors">前往購票</button>
+            </div>
+            <div class="bg-white rounded-2xl p-6 border-2 border-thsr-orange shadow-md flex flex-col justify-between">
+              <div>
+                <span class="px-2.5 py-1 rounded-full bg-thsr-charcoal text-white text-xs font-bold">尊榮推薦</span>
+                <h3 class="mt-3 text-xl font-bold text-thsr-charcoal">商務對號座</h3>
+                <p class="mt-2 text-3xl font-black text-thsr-orange">NT$ 2,500</p>
+                <p class="mt-2 text-sm text-gray-500">寬敞舒適座椅與免費點心飲品服務。</p>
+              </div>
+              <button type="button" onclick="openBookingModal('商務對號座', 2500)" class="mt-6 w-full py-2.5 rounded-xl bg-thsr-charcoal hover:bg-gray-800 text-white font-semibold text-sm transition-colors">前往購票</button>
+            </div>
+            <div class="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm flex flex-col justify-between">
+              <div>
+                <span class="px-2.5 py-1 rounded-full bg-gray-100 text-gray-700 text-xs font-bold">彈性搭乘</span>
+                <h3 class="mt-3 text-xl font-bold text-thsr-charcoal">自由座</h3>
+                <p class="mt-2 text-3xl font-black text-thsr-orange">NT$ 1,480</p>
+                <p class="mt-2 text-sm text-gray-500">不指定車次與座位，當日隨時進站搭乘。</p>
+              </div>
+              <button type="button" onclick="openBookingModal('自由座', 1480)" class="mt-6 w-full py-2.5 rounded-xl bg-thsr-orange hover:bg-thsr-darkOrange text-white font-semibold text-sm transition-colors">前往購票</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 聯絡資訊視圖 (SPA #contact-view) -->
+    <div id="contact-view" class="hidden">
+      <!-- 聯絡頁 Hero 橫幅 -->
+      <section class="relative w-full overflow-hidden bg-thsr-charcoal py-14 sm:py-20">
+        <div class="absolute inset-0 bg-gradient-to-r from-[#1E2329] via-[#2D3136] to-[#EA5504]/85"></div>
+        <svg class="absolute inset-0 w-full h-full object-cover opacity-20 pointer-events-none" viewBox="0 0 1440 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <circle cx="1180" cy="160" r="140" fill="none" stroke="#F37021" stroke-width="3" stroke-dasharray="10 8"/>
+          <circle cx="1180" cy="160" r="85" fill="#F37021" fill-opacity="0.2" stroke="#FFFFFF" stroke-width="2"/>
+          <path d="M1180 120 C1155 120 1138 138 1138 160 C1138 192 1180 228 1180 228 C1180 228 1222 192 1222 160 C1222 138 1205 120 1180 120 Z" fill="#F37021"/>
+          <circle cx="1180" cy="158" r="14" fill="#FFFFFF"/>
+        </svg>
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-white">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-thsr-orange/20 border border-thsr-orange/50 text-orange-200 text-xs font-semibold tracking-wider mb-4">
+            <span class="w-2 h-2 rounded-full bg-thsr-orange animate-pulse"></span>
+            Contact & Support
+          </span>
+          <h1 class="text-3xl sm:text-5xl font-black tracking-tight">聯絡資訊</h1>
+          <p class="mt-4 text-sm sm:text-lg text-gray-200 max-w-2xl leading-relaxed">
+            歡迎查詢台灣高鐵左營站地址與客服專線，或透過下方意見回饋表單與我們聯繫。
+          </p>
+        </div>
+      </section>
+
+      <!-- 聯絡資訊卡片 + 地圖示意 + 意見回饋表單 -->
+      <section class="py-12 sm:py-16 bg-gray-50 searchable-section">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+            <!-- 左側：地址、客服專線卡片與左營站位置示意地圖 -->
+            <div class="lg:col-span-5 space-y-6">
+              <!-- 地址卡片 -->
+              <div class="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm hover:border-thsr-orange/40 transition-colors">
+                <div class="flex items-start gap-4">
+                  <div class="w-12 h-12 shrink-0 rounded-xl bg-thsr-lightOrange text-thsr-orange flex items-center justify-center">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    </svg>
+                  </div>
+                  <div class="flex-grow">
+                    <h2 class="text-lg font-bold text-thsr-charcoal">車站地址</h2>
+                    <p class="mt-1.5 text-base font-medium text-thsr-slate">813高雄市左營區高鐵路105號</p>
+                    <a
+                      href="https://www.google.com/maps/search/?api=1&query=813%E9%AB%98%E9%9B%84%E5%B8%82%E5%B7%A6%E7%87%9F%E5%8D%80%E9%AB%98%E9%90%B5%E8%B7%AF105%E8%99%9F"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-thsr-orange hover:bg-thsr-darkOrange text-white text-sm font-semibold shadow-sm transition-colors"
+                    >
+                      <span>在 Google 地圖開啟</span>
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                      </svg>
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 客服專線卡片 -->
+              <div class="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm hover:border-thsr-orange/40 transition-colors">
+                <div class="flex items-start gap-4">
+                  <div class="w-12 h-12 shrink-0 rounded-xl bg-thsr-lightOrange text-thsr-orange flex items-center justify-center">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                    </svg>
+                  </div>
+                  <div class="flex-grow">
+                    <h2 class="text-lg font-bold text-thsr-charcoal">客服專線</h2>
+                    <p class="mt-1.5 text-sm sm:text-base text-thsr-slate leading-relaxed">
+                      台灣高鐵客服專線統一為 <strong class="text-thsr-charcoal">4066-3000</strong>（手機或苗栗、台東、金門、馬祖請撥 <strong class="text-thsr-charcoal">02-4066-3000</strong>）。
+                    </p>
+                    <div class="mt-4 flex flex-wrap gap-2.5">
+                      <a href="tel:4066-3000" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-thsr-charcoal hover:bg-gray-800 text-white text-sm font-semibold shadow-sm transition-colors">
+                        <svg class="w-4 h-4 text-thsr-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                        <span>撥打 4066-3000</span>
+                      </a>
+                      <a href="tel:02-4066-3000" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white border border-gray-300 hover:border-thsr-orange hover:text-thsr-darkOrange text-thsr-charcoal text-sm font-semibold transition-colors">
+                        <span>撥打 02-4066-3000</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 左營站位置 SVG 示意地圖卡 -->
+              <div class="bg-white rounded-2xl overflow-hidden border border-gray-200 shadow-sm">
+                <div class="px-5 py-3.5 bg-gray-50 border-b border-gray-200 flex items-center justify-between">
+                  <span class="text-sm font-bold text-thsr-charcoal">左營站位置示意</span>
+                  <span class="text-xs font-semibold text-thsr-orange bg-thsr-lightOrange px-2.5 py-0.5 rounded-full">三鐵共構</span>
+                </div>
+                <div class="p-4 bg-[#F1F5F9]">
+                  <svg class="w-full h-48 rounded-xl bg-[#E2E8F0]" viewBox="0 0 400 200" role="img" aria-label="台灣高鐵左營站位置示意圖，位於813高雄市左營區高鐵路105號">
+                    <!-- 街道底圖 -->
+                    <path d="M0 70 L400 70" stroke="#FFFFFF" stroke-width="10"/>
+                    <path d="M0 140 L400 140" stroke="#FFFFFF" stroke-width="14"/>
+                    <path d="M120 0 L120 200" stroke="#FFFFFF" stroke-width="10"/>
+                    <path d="M270 0 L270 200" stroke="#FFFFFF" stroke-width="12"/>
+                    <!-- 鐵道線 -->
+                    <path d="M200 0 L200 200" stroke="#F37021" stroke-width="6" stroke-dasharray="10 6"/>
+                    <path d="M188 0 L188 200" stroke="#DC2626" stroke-width="3" opacity="0.7"/>
+                    <!-- 標籤 -->
+                    <text x="58" y="65" fill="#64748B" font-size="10" font-weight="bold">重愛路</text>
+                    <text x="315" y="133" fill="#64748B" font-size="10" font-weight="bold">高鐵路</text>
+                    <text x="278" y="28" fill="#64748B" font-size="10" font-weight="bold">國道10號</text>
+                    <!-- 左營站主標記 -->
+                    <rect x="148" y="88" width="104" height="36" rx="10" fill="#2D3136"/>
+                    <text x="200" y="110" fill="#FFFFFF" font-size="12" font-weight="bold" text-anchor="middle">高鐵左營站</text>
+                    <circle cx="200" cy="74" r="10" fill="#F37021" stroke="#FFFFFF" stroke-width="3"/>
+                    <text x="200" y="182" fill="#334155" font-size="10" font-weight="600" text-anchor="middle">813高雄市左營區高鐵路105號</text>
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <!-- 右側：意見回饋／聯絡表單 -->
+            <div class="lg:col-span-7">
+              <div class="bg-white rounded-2xl p-6 sm:p-8 border border-gray-200 shadow-sm">
+                <span class="text-xs font-bold text-thsr-orange tracking-wider uppercase">Feedback Form</span>
+                <h2 class="mt-1 text-2xl font-black text-thsr-charcoal">意見回饋與聯絡表單</h2>
+                <p class="mt-2 text-sm text-thsr-slate">
+                  若您對票務、轉乘服務或網站內容有任何建議，歡迎填寫以下表單，我們將盡快與您聯繫（此表單為前端模擬送出）。
+                </p>
+
+                <form id="contact-form" class="mt-6 space-y-5" novalidate>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                      <label for="contact-name" class="block text-sm font-semibold text-thsr-charcoal mb-1.5">
+                        姓名 <span class="text-thsr-orange">*</span>
+                      </label>
+                      <input
+                        id="contact-name"
+                        type="text"
+                        required
+                        placeholder="請輸入您的姓名"
+                        class="w-full px-4 py-2.5 text-sm bg-gray-50 border border-gray-300 rounded-xl focus:bg-white focus:border-thsr-orange focus:ring-2 focus:ring-thsr-orange/20 focus:outline-none transition-all"
+                      />
+                    </div>
+                    <div>
+                      <label for="contact-email" class="block text-sm font-semibold text-thsr-charcoal mb-1.5">
+                        電子郵件 <span class="text-thsr-orange">*</span>
+                      </label>
+                      <input
+                        id="contact-email"
+                        type="email"
+                        required
+                        placeholder="example@email.com"
+                        class="w-full px-4 py-2.5 text-sm bg-gray-50 border border-gray-300 rounded-xl focus:bg-white focus:border-thsr-orange focus:ring-2 focus:ring-thsr-orange/20 focus:outline-none transition-all"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label for="contact-subject" class="block text-sm font-semibold text-thsr-charcoal mb-1.5">
+                      聯絡主旨 <span class="text-thsr-orange">*</span>
+                    </label>
+                    <select
+                      id="contact-subject"
+                      required
+                      class="w-full px-4 py-2.5 text-sm bg-gray-50 border border-gray-300 rounded-xl focus:bg-white focus:border-thsr-orange focus:ring-2 focus:ring-thsr-orange/20 focus:outline-none transition-all"
+                    >
+                      <option value="">請選擇聯絡主旨</option>
+                      <option value="票務與訂票諮詢">票務與訂票諮詢</option>
+                      <option value="車站設施與轉乘資訊">車站設施與轉乘資訊</option>
+                      <option value="遺失物查詢">遺失物查詢</option>
+                      <option value="意見回饋與其他">意見回饋與其他</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label for="contact-message" class="block text-sm font-semibold text-thsr-charcoal mb-1.5">
+                      訊息內容 <span class="text-thsr-orange">*</span>
+                    </label>
+                    <textarea
+                      id="contact-message"
+                      rows="5"
+                      required
+                      placeholder="請詳細說明您的問題或建議..."
+                      class="w-full px-4 py-2.5 text-sm bg-gray-50 border border-gray-300 rounded-xl focus:bg-white focus:border-thsr-orange focus:ring-2 focus:ring-thsr-orange/20 focus:outline-none transition-all resize-y"
+                    ></textarea>
+                  </div>
+
+                  <div id="contact-form-error" class="hidden px-4 py-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm font-medium"></div>
+                  <div id="contact-form-success" class="hidden px-4 py-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-sm font-medium"></div>
+
+                  <div class="flex flex-wrap items-center justify-end gap-3 pt-2">
+                    <button type="reset" onclick="document.getElementById('contact-form-error').classList.add('hidden'); document.getElementById('contact-form-success').classList.add('hidden');" class="px-5 py-2.5 rounded-xl border border-gray-300 text-gray-700 hover:bg-gray-100 text-sm font-semibold transition-colors">
+                      清除重填
+                    </button>
+                    <button type="submit" class="px-6 py-2.5 rounded-xl bg-thsr-orange hover:bg-thsr-darkOrange text-white text-sm font-semibold shadow-md transition-colors">
+                      送出訊息
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- 購票試算彈窗 (Modal) -->
+  <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-gray-200">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="modal-ticket-title" class="text-xl font-black text-thsr-charcoal">票務試算</h3>
+        <button type="button" onclick="closeBookingModal()" class="text-gray-400 hover:text-gray-700 p-1 rounded-lg" aria-label="關閉彈窗">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="space-y-4 text-sm">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="book-from" class="block font-semibold text-gray-700 mb-1">出發站</label>
+            <select id="book-from" class="w-full px-3 py-2 border border-gray-300 rounded-xl">
+              <option>南港</option><option>台北</option><option>台中</option><option>左營</option>
+            </select>
+          </div>
+          <div>
+            <label for="book-to" class="block font-semibold text-gray-700 mb-1">到達站</label>
+            <select id="book-to" class="w-full px-3 py-2 border border-gray-300 rounded-xl">
+              <option>左營</option><option>台中</option><option>台北</option><option>南港</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="book-date" class="block font-semibold text-gray-700 mb-1">乘車日期</label>
+            <input id="book-date" type="date" class="w-full px-3 py-2 border border-gray-300 rounded-xl" />
+          </div>
+          <div>
+            <label for="book-qty" class="block font-semibold text-gray-700 mb-1">張數</label>
+            <input id="book-qty" type="number" min="1" max="10" value="1" oninput="updateBookingTotal()" class="w-full px-3 py-2 border border-gray-300 rounded-xl" />
+          </div>
+        </div>
+        <div class="p-4 rounded-xl bg-thsr-lightOrange flex items-center justify-between">
+          <span class="font-semibold text-gray-700">試算總金額</span>
+          <span id="modal-total-price" class="text-2xl font-black text-thsr-darkOrange">NT$ 1,530</span>
+        </div>
+        <button type="button" onclick="confirmBooking()" class="w-full py-2.5 rounded-xl bg-thsr-orange hover:bg-thsr-darkOrange text-white font-semibold shadow-md transition-colors">確認模擬訂票</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. 頁尾 (Footer) -->
+  <footer class="bg-thsr-charcoal text-gray-300 border-t border-gray-700">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-8 pb-8 border-b border-gray-700">
+        
+        <!-- 品牌標題連結 -->
+        <div>
+          <a href="#top" class="inline-flex items-center gap-2.5 text-white hover:text-thsr-orange transition-colors">
+            <span class="w-8 h-8 rounded-lg bg-thsr-orange flex items-center justify-center text-white font-black text-sm">高</span>
+            <span class="text-xl font-black tracking-tight">台灣高鐵</span>
+          </a>
+          <p class="mt-3 text-sm text-gray-400 max-w-xs leading-relaxed">
+            提供台灣高鐵歷史由來、全線車站規劃與聯外軌道轉乘資訊。
+          </p>
+        </div>
+
+        <!-- 精簡且無空白項目的頁尾導覽 -->
+        <nav aria-label="頁尾導覽" class="grid grid-cols-2 sm:flex sm:gap-12 gap-6 text-sm">
+          <div>
+            <h3 class="text-white font-bold mb-3">快速導覽</h3>
+            <ul class="space-y-2">
+              <li><a href="#top" onclick="switchView('home', 'top'); return false;" class="hover:text-thsr-orange transition-colors">首頁</a></li>
+              <li><a href="#origin" onclick="switchView('home', 'origin'); return false;" class="hover:text-thsr-orange transition-colors">台灣高鐵由來</a></li>
+              <li><a href="#stations" onclick="switchView('home', 'stations'); return false;" class="hover:text-thsr-orange transition-colors">台灣高鐵車站</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="text-white font-bold mb-3">其他服務</h3>
+            <ul class="space-y-2">
+              <li><a href="#shop" onclick="switchView('shop'); return false;" class="hover:text-thsr-orange transition-colors">商品</a></li>
+              <li><a href="#contact" onclick="switchView('contact'); return false;" class="hover:text-thsr-orange transition-colors">聯絡</a></li>
+            </ul>
+          </div>
+        </nav>
+
+      </div>
+
+      <!-- 乾淨修正後的版權聲明 -->
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-gray-400">
+        <p>
+          Copyright cheyu08. All rights reserved. | Template by
+          <a href="https://github.com/cheyu08" target="_blank" rel="noopener noreferrer" class="text-thsr-orange hover:underline font-medium">cheyu08</a>
+        </p>
+        <p>Taiwan High Speed Rail Info Preview</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 非阻塞提示訊息框（取代 alert） -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-5 py-3 rounded-xl bg-thsr-charcoal text-white text-sm font-medium shadow-xl border border-gray-600 transition-all"></div>
+
+  <!-- 互動功能腳本 -->
+  <script>
+    // 0. SPA 單頁視圖切換 (首頁 / 商品 / 聯絡)
+    function switchView(viewName, sectionId) {
+      const homeView = document.getElementById('home-view');
+      const shopView = document.getElementById('shop-view');
+      const contactView = document.getElementById('contact-view');
+      const navShop = document.getElementById('nav-shop');
+      const navContact = document.getElementById('nav-contact');
+
+      homeView.classList.toggle('hidden', viewName !== 'home');
+      shopView.classList.toggle('hidden', viewName !== 'shop');
+      contactView.classList.toggle('hidden', viewName !== 'contact');
+
+      [navShop, navContact].forEach(el => {
+        if (!el) return;
+        el.classList.remove('text-thsr-orange', 'bg-thsr-lightOrange');
+        el.classList.add('text-gray-600');
+      });
+
+      if (viewName === 'shop' && navShop) {
+        navShop.classList.remove('text-gray-600');
+        navShop.classList.add('text-thsr-orange', 'bg-thsr-lightOrange');
+      } else if (viewName === 'contact' && navContact) {
+        navContact.classList.remove('text-gray-600');
+        navContact.classList.add('text-thsr-orange', 'bg-thsr-lightOrange');
+      }
+
+      if (viewName === 'home' && sectionId && sectionId !== 'top') {
+        const target = document.getElementById(sectionId);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    // 購票試算彈窗控制
+    let currentTicketPrice = 1530;
+    let currentTicketName = '對號座';
+
+    function openBookingModal(name, price) {
+      currentTicketName = name;
+      currentTicketPrice = price;
+      document.getElementById('modal-ticket-title').textContent = `${name}｜票務試算`;
+      document.getElementById('book-qty').value = 1;
+      updateBookingTotal();
+      const modal = document.getElementById('booking-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeBookingModal() {
+      const modal = document.getElementById('booking-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function updateBookingTotal() {
+      const qty = Math.max(1, parseInt(document.getElementById('book-qty').value || '1', 10));
+      const total = currentTicketPrice * qty;
+      document.getElementById('modal-total-price').textContent = `NT$ ${total.toLocaleString()}`;
+    }
+
+    function confirmBooking() {
+      const from = document.getElementById('book-from').value;
+      const to = document.getElementById('book-to').value;
+      const qty = Math.max(1, parseInt(document.getElementById('book-qty').value || '1', 10));
+      closeBookingModal();
+      showToast(`已模擬預訂：${from} → ${to} ${currentTicketName} ${qty} 張（總計 NT$ ${(currentTicketPrice * qty).toLocaleString()}）`);
+    }
+
+    // 聯絡表單驗證與模擬送出
+    const contactForm = document.getElementById('contact-form');
+    if (contactForm) {
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('contact-name').value.trim();
+        const email = document.getElementById('contact-email').value.trim();
+        const subject = document.getElementById('contact-subject').value;
+        const message = document.getElementById('contact-message').value.trim();
+        const errorBox = document.getElementById('contact-form-error');
+        const successBox = document.getElementById('contact-form-success');
+
+        errorBox.classList.add('hidden');
+        successBox.classList.add('hidden');
+
+        if (!name || !email || !subject || !message) {
+          errorBox.textContent = '請完整填寫姓名、電子郵件、聯絡主旨與訊息內容。';
+          errorBox.classList.remove('hidden');
+          return;
+        }
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email)) {
+          errorBox.textContent = '請輸入有效的電子郵件地址。';
+          errorBox.classList.remove('hidden');
+          return;
+        }
+
+        successBox.textContent = `感謝您的回饋，${name}！我們已收到您關於「${subject}」的訊息（模擬送出成功）。`;
+        successBox.classList.remove('hidden');
+        showToast('訊息已送出（模擬），感謝您的意見回饋！');
+        contactForm.reset();
+      });
+    }
+
+    // 1. 手機版選單切換
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIconOpen = document.getElementById('menu-icon-open');
+    const menuIconClose = document.getElementById('menu-icon-close');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isExpanded = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
+      mobileMenuBtn.setAttribute('aria-expanded', String(!isExpanded));
+      mobileMenu.classList.toggle('hidden');
+      menuIconOpen.classList.toggle('hidden');
+      menuIconClose.classList.toggle('hidden');
+    });
+
+    // 點擊手機選單連結後自動收合
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuIconOpen.classList.remove('hidden');
+        menuIconClose.classList.add('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // 2. 焦點圖片輪播控制
+    const slides = document.querySelectorAll('#carousel-track .slide-item');
+    const dots = document.querySelectorAll('.carousel-dot');
+    const prevBtn = document.getElementById('prev-slide');
+    const nextBtn = document.getElementById('next-slide');
+    let currentIndex = 0;
+    let autoPlayTimer = null;
+
+    function goToSlide(index) {
+      currentIndex = (index + slides.length) % slides.length;
+      slides.forEach((slide, i) => {
+        if (i === currentIndex) {
+          slide.classList.remove('opacity-0', 'pointer-events-none', 'z-0');
+          slide.classList.add('opacity-100', 'z-10');
+        } else {
+          slide.classList.remove('opacity-100', 'z-10');
+          slide.classList.add('opacity-0', 'pointer-events-none', 'z-0');
+        }
+      });
+      dots.forEach((dot, i) => {
+        if (i === currentIndex) {
+          dot.classList.remove('w-2.5', 'bg-white/50');
+          dot.classList.add('w-8', 'bg-thsr-orange');
+          dot.setAttribute('aria-current', 'true');
+        } else {
+          dot.classList.remove('w-8', 'bg-thsr-orange');
+          dot.classList.add('w-2.5', 'bg-white/50');
+          dot.setAttribute('aria-current', 'false');
+        }
+      });
+    }
+
+    function startAutoPlay() {
+      stopAutoPlay();
+      autoPlayTimer = setInterval(() => goToSlide(currentIndex + 1), 5500);
+    }
+
+    function stopAutoPlay() {
+      if (autoPlayTimer) clearInterval(autoPlayTimer);
+    }
+
+    prevBtn.addEventListener('click', () => {
+      goToSlide(currentIndex - 1);
+      startAutoPlay();
+    });
+
+    nextBtn.addEventListener('click', () => {
+      goToSlide(currentIndex + 1);
+      startAutoPlay();
+    });
+
+    dots.forEach(dot => {
+      dot.addEventListener('click', () => {
+        goToSlide(Number(dot.dataset.index));
+        startAutoPlay();
+      });
+    });
+
+    startAutoPlay();
+
+    // 3. 關鍵字即時搜尋與高亮
+    const searchInput = document.getElementById('site-search');
+    const clearBtn = document.getElementById('clear-search');
+    const searchCount = document.getElementById('search-count');
+    const searchForm = document.getElementById('search-form');
+    const searchableSections = document.querySelectorAll('.searchable-section');
+
+    function removeHighlights() {
+      document.querySelectorAll('mark.search-highlight').forEach(mark => {
+        const parent = mark.parentNode;
+        parent.replaceChild(document.createTextNode(mark.textContent), mark);
+        parent.normalize();
+      });
+    }
+
+    function escapeRegExp(string) {
+      return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    function highlightText(node, regex) {
+      let count = 0;
+      if (node.nodeType === Node.TEXT_NODE) {
+        const text = node.nodeValue;
+        if (regex.test(text)) {
+          regex.lastIndex = 0;
+          const fragment = document.createDocumentFragment();
+          let lastIndex = 0;
+          let match;
+          while ((match = regex.exec(text)) !== null) {
+            fragment.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
+            const mark = document.createElement('mark');
+            mark.className = 'search-highlight';
+            mark.textContent = match[0];
+            fragment.appendChild(mark);
+            lastIndex = regex.lastIndex;
+            count++;
+          }
+          fragment.appendChild(document.createTextNode(text.slice(lastIndex)));
+          node.parentNode.replaceChild(fragment, node);
+        }
+      } else if (node.nodeType === Node.ELEMENT_NODE && !['SCRIPT', 'STYLE', 'SVG', 'PATH', 'MARK'].includes(node.tagName)) {
+        Array.from(node.childNodes).forEach(child => {
+          count += highlightText(child, regex);
+        });
+      }
+      return count;
+    }
+
+    function performSearch() {
+      const query = searchInput.value.trim();
+      removeHighlights();
+
+      if (!query) {
+        clearBtn.classList.add('hidden');
+        searchCount.classList.add('hidden');
+        return;
+      }
+
+      clearBtn.classList.remove('hidden');
+      const regex = new RegExp(escapeRegExp(query), 'gi');
+      let totalMatches = 0;
+      let firstMark = null;
+
+      searchableSections.forEach(section => {
+        totalMatches += highlightText(section, regex);
+      });
+
+      searchCount.textContent = totalMatches > 0 ? `找到 ${totalMatches} 處` : '無符合結果';
+      searchCount.classList.remove('hidden');
+
+      firstMark = document.querySelector('mark.search-highlight');
+      return firstMark;
+    }
+
+    searchInput.addEventListener('input', () => {
+      performSearch();
+    });
+
+    searchForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const firstMark = performSearch();
+      if (firstMark) {
+        firstMark.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    });
+
+    clearBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      removeHighlights();
+      clearBtn.classList.add('hidden');
+      searchCount.classList.add('hidden');
+      searchInput.focus();
+    });
+
+    // 4. 簡易提示訊息 (Toast)
+    let toastTimeout = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.remove('hidden');
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3500);
+    }
+
+    // 初始化購票彈窗預設乘車日期為今天
+    const bookDateInput = document.getElementById('book-date');
+    if (bookDateInput) {
+      const todayStr = new Date().toISOString().split('T')[0];
+      bookDateInput.value = todayStr;
+      bookDateInput.min = todayStr;
+    }
+
+    // 點擊購票彈窗遮罩背景關閉彈窗
+    const bookingModalEl = document.getElementById('booking-modal');
+    if (bookingModalEl) {
+      bookingModalEl.addEventListener('click', (e) => {
+        if (e.target === bookingModalEl) closeBookingModal();
+      });
+    }
+  </script>
+</body>
+</html>
